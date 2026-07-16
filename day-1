@@ -1,0 +1,126 @@
+create database emp;
+use emp;
+CREATE TABLE Employees (
+    emp_id INT,
+    emp_name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT,
+    city VARCHAR(50),
+    experience INT
+);
+INSERT INTO Employees VALUES
+(101, 'Rahul', 'IT', 75000, 'Hyderabad', 5),
+(102, 'Anjali', 'HR', 45000, 'Chennai', 3),
+(103, 'Kiran', 'IT', 82000, 'Bangalore', 6),
+(104, 'Sneha', 'Finance', 67000, 'Hyderabad', 4),
+(105, 'Aman', 'HR', 39000, 'Pune', 2),
+(106, 'Ravi', 'Finance', 91000, 'Mumbai', 8),
+(107, 'Divya', 'IT', 55000, 'Chennai', 3),
+(108, 'Meena', 'Sales', 48000, 'Bangalore', 2),
+(109, 'Arjun', 'Sales', 61000, 'Hyderabad', 5),
+(110, 'Pooja', 'IT', 73000, 'Mumbai', 4),
+(111, 'Vikas', 'HR', 52000, 'Pune', 3),
+(112, 'Nisha', 'Finance', 88000, 'Bangalore', 7),
+(113, 'Tarun', 'Sales', 46000, 'Chennai', 2),
+(114, 'Kavya', 'IT', 97000, 'Hyderabad', 9),
+(115, 'Manoj', 'Finance', 58000, 'Mumbai', 4);
+select *from employees;
+select emp_name,salary from employees;
+select emp_name , department from employees;
+select  *from employees where (department="IT");
+select emp_name, experience from employees;
+select * from employees where salary>70000;
+select * from employees where city="Hyderabad";
+select *from employees where experience<=4;
+select *from employees where department="finance";
+select  *from employees where salary=52000;
+#GROUP BY#
+select department, Sum(salary)as total from employees 
+Group by  department; 
+select department , avg(salary) from employees
+Group by department;
+select city, count(emp_id) as count from employees 
+Group by city;
+select department, max(salary) as max from employees
+group  by department;
+select department , min(experience) as min_exp from employees
+group by department;
+#HAVING#
+select department, count(emp_id) as count  from employees
+group by department
+having count>3;
+select department, avg(salary) as average from employees
+group by department
+having average>60000;
+select city,count(emp_id) as count from employees
+group by city
+having count>2;
+select department, sum(salary) as total from employees
+group by department
+having total>200000;
+select department, max(salary) as max from employees
+group by department
+having max>90000;
+#TOP#
+select * from employees 
+order by salary  desc
+limit 5;
+select *from employees 
+order by experience desc
+limit 3;
+select * from employees where department="finance" 
+order by salary desc
+limit 2;
+select *from employees where city="hyderabad"
+limit 4;
+select *from employees 
+order by salary desc
+limit 1;
+
+#DISTINCT#
+
+SELECT DISTINCT department from employees;
+SELECT DISTINCT city from employees;
+select distinct salary from employees;
+select distinct department, city from employees;
+select distinct experience from employees;
+
+#COMPARISION OPERATORS#
+
+select *from employees where salary >=80000
+select *from employees where experience<=3
+select *from employees where salary<>45000
+select *from employees  where salary<50000
+select *from employees where experience>5
+
+#LOGICAL OPERATORS#
+
+SELECT *FROM employees where department="it" AND salary>70000
+select *from employees where city="hyderabad" or city="bangalore"
+select *from employees where department="hr" and experience<3
+select *from employees where salary>60000 or experience<6
+select *from employees where not department="sales"
+
+#IN AND NOT IN #
+
+SELECT *FROM employees where city in ("hyderabad" , "mumbai")
+SELECT *FROM employees where department in ("it" , "finance")
+SELECT *FROM employees where city not in ("chennai" , "pune")
+SELECT *FROM employees where salary   in (45000, 75000, 91000)
+SELECT *FROM employees where department  not in ("sales" , "hr")
+
+#BETWEEN#
+
+select *from employees where salary between 50000 and 80000
+select *from employees where experience between 3 and 6
+select *from employees where emp_id between 105 and 112
+select *from employees where salary not between 40000 and 60000
+select *from employees where experience between 2 and 4
+
+#LIKE OPERATOR #
+
+ select * from employees where emp_name like 'R%'
+ select *from employees where emp_name like '%a'
+ select *from employees where emp_name like '%v'
+   select * from employees where city like 'b%'
+select *from employees where department like '%s'
